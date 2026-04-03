@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BVU(ECE) Admin Console</title>
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles/main.css" />
+  </head>
+  <body>
+    <div class="admin-shell" id="admin-shell">
+      <section class="admin-login" id="admin-login">
+        <div class="panel">
+          <p class="eyebrow">BVU(ECE)</p>
+          <h1>Admin Console</h1>
+          <p class="muted">Use an approved admin PRN and registered mobile or email.</p>
+          <form class="stack-form" id="admin-login-form">
+            <input type="text" name="prn" placeholder="Admin PRN" maxlength="10" minlength="10" required />
+            <select name="method">
+              <option value="mobile">Mobile</option>
+              <option value="email">Email</option>
+            </select>
+            <input type="text" name="value" placeholder="Registered mobile or email" required />
+            <button class="button button--primary" type="submit">Login</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="console is-hidden" id="console">
+        <aside class="admin-sidebar">
+          <div>
+            <div class="brand-block">
+              <p class="eyebrow">BVU(ECE)</p>
+              <h2>Admin Console</h2>
+            </div>
+            <nav class="admin-nav">
+              <button class="nav-item is-active" data-target="section-overview">Overview</button>
+              <button class="nav-item" data-target="section-access">Access</button>
+              <button class="nav-item" data-target="section-setup">Setup</button>
+              <button class="nav-item" data-target="section-content">Content</button>
+              <button class="nav-item" data-target="section-moderation">Moderation</button>
+              <button class="nav-item" data-target="section-inbox">Inbox</button>
+            </nav>
+          </div>
+
+          <div class="sidebar-foot">
+            <div class="profile-chip" id="admin-profile-chip"></div>
+            <button class="button button--ghost" id="admin-logout">Logout</button>
+          </div>
+        </aside>
+
+        <main class="admin-workspace">
+          <header class="console-head">
+            <div>
+              <p class="eyebrow">Admin</p>
+              <h1>Operations Overview</h1>
+              <p class="muted">Manage users, subjects, content publishing, and moderation from one workspace.</p>
+            </div>
+            <div class="inline-actions">
+              <button class="button button--ghost" id="admin-refresh">Refresh</button>
+            </div>
+          </header>
+
+          <div class="console-sections">
+          <section class="panel" id="section-overview">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Analytics</p>
+                <h2>Platform health</h2>
+              </div>
+            </div>
+            <div class="stats-grid" id="analytics-stats"></div>
+          </section>
+
+          <section class="panel" id="section-access">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Approvals</p>
+                <h2>Pending access requests</h2>
+              </div>
+            </div>
+            <div class="request-list" id="access-requests"></div>
+          </section>
+
+          <section class="panel" id="section-setup">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Registry</p>
+                <h2>Add PRN record</h2>
+              </div>
+            </div>
+            <form class="stack-form" id="registry-form">
+              <input type="text" name="prn" placeholder="10-digit PRN" maxlength="10" minlength="10" required />
+              <input type="text" name="name" placeholder="Student name" required />
+              <input type="tel" name="mobile" placeholder="Mobile number" />
+              <input type="email" name="email" placeholder="Email" />
+              <input type="number" name="semester" min="1" max="8" placeholder="Semester" required />
+              <button class="button button--primary" type="submit">Add PRN entry</button>
+            </form>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Subjects</p>
+                <h2>Add subject</h2>
+              </div>
+            </div>
+            <form class="stack-form" id="subject-form">
+              <input type="text" name="name" placeholder="Subject name" required />
+              <input type="text" name="code" placeholder="Subject code" />
+              <input type="number" name="semester" min="1" max="8" placeholder="Semester" required />
+              <input type="text" name="department" value="ECE" placeholder="Department" required />
+              <button class="button button--primary" type="submit">Add subject</button>
+            </form>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Profiles</p>
+                <h2>Create user profile</h2>
+              </div>
+            </div>
+            <form class="stack-form" id="managed-user-form">
+              <input type="text" name="prn" placeholder="10-digit PRN" maxlength="10" minlength="10" required />
+              <input type="text" name="name" placeholder="Student name" required />
+              <input type="tel" name="mobile" placeholder="Mobile number" />
+              <input type="email" name="email" placeholder="Email" />
+              <input type="number" name="semester" min="1" max="8" placeholder="Semester" required />
+              <select name="role">
+                <option value="student">Student</option>
+                <option value="cr">CR</option>
+                <option value="admin">Admin</option>
+              </select>
+              <button class="button button--primary" type="submit">Create approved user</button>
+            </form>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Users</p>
+                <h2>Role management and last login</h2>
+              </div>
+            </div>
+            <div class="user-list" id="user-list"></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Subject List</p>
+                <h2>Existing semester subjects</h2>
+              </div>
+            </div>
+            <div class="user-list" id="subject-list"></div>
+          </section>
+
+          <section class="panel panel--wide" id="section-content">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Academic Content</p>
+                <h2>Publish notes, assignments, and practicals</h2>
+              </div>
+            </div>
+            <div class="content-admin-grid">
+              <form class="stack-form content-form" id="admin-note-form" enctype="multipart/form-data">
+                <p class="eyebrow">Notes</p>
+                <h3>Upload note</h3>
+                <input type="text" name="title" placeholder="Note title" required />
+                <select name="subjectId" id="admin-note-subject" required>
+                  <option value="">Select subject</option>
+                </select>
+                <input type="text" name="unit" placeholder="Unit name" />
+                <input type="file" name="file" accept="application/pdf,.pdf" required />
+                <button class="button button--primary" type="submit">Publish note</button>
+              </form>
+
+              <form class="stack-form content-form" id="admin-assignment-form" enctype="multipart/form-data">
+                <p class="eyebrow">Assignments</p>
+                <h3>Create assignment</h3>
+                <input type="text" name="title" placeholder="Assignment title" required />
+                <select name="subjectId" id="admin-assignment-subject" required>
+                  <option value="">Select subject</option>
+                </select>
+                <input type="text" name="unit" placeholder="Unit name" />
+                <textarea name="description" rows="4" placeholder="Assignment scope or instructions"></textarea>
+                <input type="file" name="file" accept="application/pdf,image/png,image/jpeg" />
+                <input type="datetime-local" name="dueDate" required />
+                <input type="hidden" name="type" value="assignment" />
+                <button class="button button--primary" type="submit">Publish assignment</button>
+              </form>
+
+              <form class="stack-form content-form" id="admin-practical-form" enctype="multipart/form-data">
+                <p class="eyebrow">Practicals</p>
+                <h3>Create practical</h3>
+                <input type="text" name="title" placeholder="Practical title" required />
+                <select name="subjectId" id="admin-practical-subject" required>
+                  <option value="">Select subject</option>
+                </select>
+                <input type="text" name="unit" placeholder="Unit name" />
+                <textarea name="description" rows="4" placeholder="Practical scope or instructions"></textarea>
+                <textarea name="experiments" rows="5" placeholder="Experiment 1&#10;Experiment 2&#10;Experiment 3"></textarea>
+                <input type="file" name="file" accept="application/pdf,image/png,image/jpeg" />
+                <input type="datetime-local" name="dueDate" required />
+                <input type="hidden" name="type" value="practical" />
+                <button class="button button--primary" type="submit">Publish practical</button>
+              </form>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Recent Notes</p>
+                <h2>Latest note uploads</h2>
+              </div>
+            </div>
+            <div class="request-list" id="admin-note-list"></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Recent Tasks</p>
+                <h2>Assignments and practicals</h2>
+              </div>
+            </div>
+            <div class="request-list" id="admin-assignment-list"></div>
+          </section>
+
+          <section class="panel" id="section-moderation">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Notes</p>
+                <h2>Verification queue</h2>
+              </div>
+            </div>
+            <div class="request-list" id="note-verification-list"></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Flags</p>
+                <h2>Flagged note reports</h2>
+              </div>
+            </div>
+            <div class="request-list" id="flagged-note-list"></div>
+          </section>
+
+          <section class="panel" id="section-inbox">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Inbox</p>
+                <h2>Moderation notifications</h2>
+              </div>
+            </div>
+            <div class="request-list" id="admin-notification-list"></div>
+          </section>
+        </div>
+        </main>
+      </section>
+    </div>
+
+    <div class="toast-stack" id="toast-stack"></div>
+
+    <script src="/scripts/config.js"></script>
+    <script type="module" src="/scripts/app.js"></script>
+  </body>
+</html>
